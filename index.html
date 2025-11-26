@@ -376,6 +376,11 @@
                         <h3>ট্যাক্স বাদে বার্ষিক মুনাফা</h3>
                         <div class="value" id="profitAfterTax">৳ 0.00</div>
                     </div>
+                    
+                    <div class="result-card">
+                        <h3>মাসে কত টাকা মুনাফা</h3>
+                        <div class="value" id="monthlyProfit">৳ 0.00</div>
+                    </div>
                 </div>
                 
                 <div class="result-card primary">
@@ -435,6 +440,7 @@
         
         <div class="footer">
             <p>© ২০২৫ মুনাফা ক্যালকুলেটর | সকল হিসাব বার্ষিক হার অনুযায়ী করা হয়েছে</p>
+            <p style="margin-top: 10px; font-size: 16px; font-weight: 600;">ওয়েবসাইটটি তৈরি করেছে : মোঃ আবু বক্কর</p>
         </div>
     </div>
     
@@ -464,6 +470,7 @@
             const yearlyProfit = (amount * rate) / 100;
             const taxAmount = yearlyProfit * 0.10;
             const profitAfterTax = yearlyProfit - taxAmount;
+            const monthlyProfit = profitAfterTax / 12;
             const threeMonthProfit = profitAfterTax / 12 * 3;
             const totalAmount = amount + threeMonthProfit;
             
@@ -488,6 +495,7 @@
             document.getElementById('yearlyProfit').textContent = '৳ ' + formatNumber(yearlyProfit);
             document.getElementById('taxAmount').textContent = '৳ ' + formatNumber(taxAmount);
             document.getElementById('profitAfterTax').textContent = '৳ ' + formatNumber(profitAfterTax);
+            document.getElementById('monthlyProfit').textContent = '৳ ' + formatNumber(monthlyProfit);
             document.getElementById('threeMonthProfit').textContent = '৳ ' + formatNumber(threeMonthProfit);
             document.getElementById('totalAmount').textContent = '৳ ' + formatNumber(totalAmount);
             
